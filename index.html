@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Selamat Hari Raya</title>
+
+    <link rel="stylesheet" href="index.css" />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <div class="moon"></div>
+    <div class="mosque"></div>
+
+    <canvas id="fireworks"></canvas>
+
+    <div class="container">
+      <h1>Selamat Hari Raya Idul Fitri</h1>
+      <h1>✨🕌✨</h1>
+
+      <p>Semoga kebahagiaan dan keberkahan selalu menyertai kita semua.</p>
+
+      <div class="gift-box" onclick="openGift()" id="gift">🎁</div>
+
+      <button onclick="openModal()">Buka Hadiah</button>
+      <button class="hint-btn" onclick="openHintModal()">Temukan PIN</button>
+    </div>
+
+    <!-- MODAL -->
+
+    <div class="modal" id="modal">
+      <div class="modal-box">
+        <button class="close-btn" onclick="closeModal()">✕</button>
+        <h2 class="modal-title">Masukkan PIN</h2>
+
+        <input id="pinInput" maxlength="6" />
+
+        <button id="verifyBtn" onclick="verify()">Verifikasi</button>
+        <!-- TEKS SUKSES -->
+        <div
+          id="successText"
+          style="
+            display: none;
+            margin-top: 10px;
+            font-weight: bold;
+            color: #291ebe;
+          "
+        >
+          🎉 PIN Benar! Membuka hadiah...
+        </div>
+        <!-- TEKS SALAH -->
+        <div
+          id="failText"
+          style="
+            display: none;
+            margin-top: 10px;
+            font-weight: bold;
+            color: #be1e1e;
+          "
+        >
+          PIN Salah! Coba lagi
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL TEKA TEKI PIN -->
+
+    <div class="modal" id="hintModal">
+      <div class="modal-box">
+        <button class="close-btn" onclick="closeHintModal()">✕</button>
+
+        <h2 class="modal-title">Petunjuk PIN</h2>
+
+        <div class="hint-container">
+          <p class="hint">
+            <b>Petunjuk 1:</b><br />
+            Aku selalu bergerak dari <b>00 sampai 23</b>.
+          </p>
+
+          <p class="hint">
+            <b>Petunjuk 2:</b><br />
+            Aku mengikuti saudaraku dan berhenti di <b>59</b>.
+          </p>
+
+          <p class="hint">
+            <b>Petunjuk 3:</b><br />
+            Aku hanya muncul <b>dua digit terakhir dari tahun ini</b>.
+          </p>
+
+          <p class="hint">
+            <b>PIN:p1=2digit, p2=2digit, p3=2digit.</b><br />
+            Contoh:123456<br />
+            <b>p1 dan p2, aku ada di aksesmu</b>.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <audio id="bgMusic" autoplay loop muted>
+      <source src="harilebaran.mp3" type="audio/mpeg" />
+    </audio>
+
+    <div class="visualizer" id="visualizer"></div>
+
+    <script src="index.js"></script>
+  </body>
+</html>
